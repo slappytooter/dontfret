@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Guitar Theory Explorer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f0;
+            color: #25392f;
+            padding: 30px;
+        }
+
+        svg {
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Guitar Theory Explorer</h1>
+    <p>Interactive guitar fretboard</p>
+
+    <svg id="fretboard" width="900" height="260">
+
+        <rect x="50" y="30"
+              width="840" height="200"
+              fill="#795548"/>
+
+    </svg>
+
+    <script>
+
+        // Locate the SVG fretboard
+
+        const fretboard = document.getElementById("fretboard");
+
+
+        // Generate the six guitar strings
+
+        for (let i = 0; i < 6; i++) {
+
+            const y = 50 + i * 32;
+
+            const string = document.createElementNS(
+                "http://www.w3.org/2000/svg", "line"
+            );
+
+            string.setAttribute("x1", 50);
+            string.setAttribute("y1", y);
+            string.setAttribute("x2", 890);
+            string.setAttribute("y2", y);
+            string.setAttribute("stroke", "silver");
+            string.setAttribute("stroke-width", 1 + i);
+
+            fretboard.appendChild(string);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
